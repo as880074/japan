@@ -57,6 +57,42 @@ code { color: var(--ink); font: .9em var(--sans); overflow-wrap: anywhere; }
 .outline:hover { border-color: var(--blue); background: var(--white); }
 .share-status { color: var(--muted); font-size: .875rem; }
 
+.now-board { margin-block: 1.2rem; border: 1px solid #bfcee4; border-top: .25rem solid var(--blue); border-radius: .65rem; background: var(--white); }
+.now-head, .now-card, .now-picker, .now-journey { padding: .95rem clamp(.8rem, 3vw, 1.4rem); }
+.now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem .8rem; border-bottom: 1px solid var(--line); }
+.now-head h2 { font-size: 1.3rem; letter-spacing: -.035em; }
+.now-clock, .now-mode, .now-time, .now-next span, .now-note { color: var(--muted); font-size: .875rem; }
+.now-clock, .now-time { font-variant-numeric: tabular-nums; }
+.now-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9.5rem, .33fr); gap: .75rem 1.4rem; }
+.now-mode { color: var(--blue); font-weight: 740; }
+.now-card h3, .now-journey h3 { margin-block: .14rem .28rem; font-size: clamp(1.33rem, 4.9vw, 2rem); letter-spacing: -.04em; }
+.now-card #now-info { max-width: 40ch; margin-top: .28rem; }
+.now-next { display: grid; align-content: center; gap: .2rem; border-left: 1px solid var(--line); padding-left: 1rem; }
+.now-next a { font-weight: 720; }
+.now-actions, .now-journey-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.now-board .button { min-height: 3rem; padding-inline: .75rem; border-radius: .4rem; }
+.now-board .primary { background: var(--blue); }
+.now-board .primary:hover { background: #193983; }
+.now-picker { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem .75rem; border-top: 1px solid var(--line); background: #f5f8fe; border-radius: 0 0 .6rem .6rem; }
+.now-picker label { display: grid; gap: .2rem; min-width: 0; flex: 1 1 14rem; font-size: .875rem; font-weight: 720; }
+.now-picker select { min-height: 3rem; width: 100%; min-width: 0; padding: .45rem .5rem; border: 1px solid #aebbd0; border-radius: .4rem; background: var(--white); color: var(--ink); font: inherit; font-size: 1rem; }
+.now-journey { border-top: 1px solid var(--line); }
+.now-journey h3 { font-size: clamp(1.25rem, 4.3vw, 1.65rem); }
+.now-journey > p { margin-bottom: .6rem; }
+.now-luggage { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: 0; margin: .65rem 0; border: 0; min-width: 0; }
+.now-luggage legend { padding: 0 0 .3rem; font-weight: 730; }
+.now-luggage label { display: flex; align-items: center; gap: .36rem; min-height: 2.85rem; padding: .32rem .45rem; border: 1px solid var(--line); border-radius: .4rem; font-size: .88rem; cursor: pointer; }
+.now-luggage label:has(:checked) { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 730; }
+.now-luggage input { flex: none; accent-color: var(--blue); margin: .07rem; }
+.now-alert { margin-bottom: .65rem; padding: .55rem .68rem; border-left: .2rem solid #a27225; background: #fff7e8; color: #674913; font-size: .91rem; }
+.now-steps { display: grid; gap: .55rem; padding-inline-start: 1.6rem; margin: .65rem 0; }
+.now-steps li { padding-inline-start: .15rem; }
+.now-steps li::marker { color: var(--blue); font-weight: 750; }
+.now-steps strong { display: block; }
+.now-steps p { margin-top: .1rem; color: var(--muted); font-size: .93rem; }
+.now-steps a, .now-next a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.now-journey-links a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+
 .trip-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; border-bottom: 1px solid var(--line); padding: .9rem 0; }
 .trip-facts > div { display: grid; align-content: start; gap: .12rem; }
 .trip-facts span, .trip-facts small, .trip-facts a { color: var(--muted); font-size: .875rem; }
@@ -203,6 +239,12 @@ summary { cursor: pointer; padding: .48rem .15rem; color: var(--blue); font-weig
   .masthead-inner { display: grid; gap: 0; padding: .35rem 0 .16rem; }
   .masthead nav a { padding: .28rem 0; }
   .hero-actions { margin-top: .75rem; }
+  .hero { padding-block: 1rem .8rem; }
+  .hero h1 { font-size: 2rem; }
+  .now-board { margin-block: .75rem; }
+  .now-card { grid-template-columns: 1fr; gap: .6rem; }
+  .now-next { border-left: 0; border-top: 1px solid var(--line); padding: .48rem 0 0; gap: 0; }
+  .now-actions > *, .now-picker > .button { width: 100%; }
   .trip-facts { grid-template-columns: 1fr 1fr; padding-block: .55rem; }
   .trip-facts > div:first-child { grid-column: 1/-1; padding-bottom: .38rem; border-bottom: 1px solid var(--line); }
   .day-tab .tab-date { font-size: .9rem; }
@@ -223,7 +265,7 @@ summary { cursor: pointer; padding: .48rem .15rem; color: var(--blue); font-weig
   html { scroll-behavior: auto; }
 }
 @media print {
-  .masthead, .day-tabs, .quick, .hero-actions, .footer > a { display: none; }
+  .masthead, .day-tabs, .quick, .hero-actions, .now-board, .footer > a { display: none; }
   .shell { width: 100%; }
   .hero { padding: 0 0 .3rem; }
   .overview, .guide { display: block; margin-top: .8rem; }
@@ -296,7 +338,7 @@ summary { cursor: pointer; padding: .48rem .15rem; color: var(--blue); font-weig
     <div class="shell masthead-inner">
       <a class="brand" href="#top">東京旅行手冊</a>
       <nav aria-label="主要導覽">
-        <a href="#itinerary">每日行程</a><a href="#transport">交通先看</a><a href="#disney">迪士尼</a><a href="#tax">退稅</a><a href="#checklist">行前清單</a>
+        <a href="#now">現在</a><a href="#itinerary">每日行程</a><a href="#transport">交通先看</a><a href="#disney">迪士尼</a><a href="#tax">退稅</a><a href="#checklist">行前清單</a>
       </nav>
     </div>
   </header>
@@ -311,6 +353,59 @@ summary { cursor: pointer; padding: .48rem .15rem; color: var(--blue); font-weig
         <button type="button" class="button outline" id="share-guide" hidden>分享手冊</button>
         <span id="share-status" class="share-status" role="status"></span>
       </div>
+    </section>
+
+    <section id="now" class="now-board" aria-labelledby="now-title" hidden>
+      <div class="now-head">
+        <h2 id="now-title">現在做什麼</h2>
+        <p class="now-clock" id="now-clock"></p>
+      </div>
+      <div class="now-card">
+        <div>
+          <p class="now-mode" id="now-mode"></p>
+          <h3 id="now-action" tabindex="-1"></h3>
+          <p class="now-time" id="now-time"></p>
+          <p id="now-info"></p>
+          <div class="now-actions" id="now-actions"></div>
+        </div>
+        <div class="now-next" id="now-next" hidden>
+          <span>接下來</span>
+          <a id="now-next-link" href="#itinerary"></a>
+          <span id="now-next-time"></span>
+        </div>
+      </div>
+      <div class="now-picker">
+        <label for="now-place">行程進度<select id="now-place"><option value="">依日本時間顯示</option></select></label>
+        <button type="button" class="button outline" id="now-toyosu">我在豐洲萬葉俱樂部</button>
+      </div>
+      <section class="now-journey" id="now-airport" aria-labelledby="now-airport-title" hidden>
+        <p class="now-mode">從豐洲萬葉俱樂部出發</p>
+        <h3 id="now-airport-title" tabindex="-1">去羽田機場第 3 航廈</h3>
+        <fieldset class="now-luggage">
+          <legend>行李在哪裡？</legend>
+          <label><input type="radio" name="now-luggage" value="toyosu" checked> 在豐洲／身邊</label>
+          <label><input type="radio" name="now-luggage" value="locker"> 在門前仲町</label>
+        </fieldset>
+        <div id="now-rail">
+          <p class="now-alert" id="now-terminal-warning" hidden>已過原定出發時間。先用搭車導航查今晚還能不能接上最後一班單軌電車。接不上就從現在的位置叫車去羽田 T3。</p>
+          <ol class="now-steps">
+            <li><strong>先去市場前站（U14）</strong><p>結帳拿行李，走千客萬來 2 樓空橋到市場前。刷西瓜卡，搭百合海鷗線「新橋行」，在終點新橋下車。</p><a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%B8%82%E5%A0%B4%E5%89%8D%E9%A7%85+%E3%82%86%E3%82%8A%E3%81%8B%E3%82%82%E3%82%81&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">開地圖走到市場前站</a></li>
+            <li><strong>新橋換 JR，在濱松町下車</strong><p>出百合海鷗線閘門，跟「JR線／1A」去 JR 汐留口。刷西瓜卡進站，去 4 號月台搭山手線往品川・澀谷，坐一站。</p></li>
+            <li><strong>濱松町換東京單軌電車，在羽田 T3 下車</strong><p>跟「モノレール／羽田空港」指標走，刷西瓜卡，搭往羽田機場的車。在「羽田空港第3ターミナル」下車。</p></li>
+            <li><strong>到羽田後上 3 樓</strong><p>有退稅品就先做海關確認，再去虎航櫃檯託運。IT217 預計 02:30 開櫃、05:00 起飛。</p><a href="#tax">看退稅步驟</a></li>
+          </ol>
+          <div class="now-journey-links"><a class="button primary" href="#route-14" data-open-route>看月台、站內圖與班次</a><a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">查現在可搭的車</a></div>
+        </div>
+        <div id="now-locker" hidden>
+          <p class="now-alert" id="now-locker-warning">免費接駁末班 21:30。行李在門前仲町的話，請提早結帳去搭車。</p>
+          <ol class="now-steps">
+            <li><strong>先去門前仲町取行李</strong><p>21:30 前，到千客萬來食樂棟 1 樓團體巴士停車區，找 Lawson 側電梯前的接駁站。錯過末班就查前往門前仲町的電車，或叫車去取行李。</p><a href="https://tokyo-toyosu.manyo.co.jp/bus20240605/" target="_blank" rel="noopener noreferrer">看官方接駁站位置</a></li>
+            <li><strong>在門前仲町搭大江戶線，到大門下車</strong><p>取完行李刷西瓜卡進站，搭往月島・大門方向。</p></li>
+            <li><strong>在大門換都營淺草線，認準「羽田空港行」</strong><p>跟「浅草線」指標走，搭直通羽田的列車，在第 3 航廈下車。先查當晚能接上的班次。</p></li>
+          </ol>
+          <div class="now-journey-links"><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%96%80%E5%89%8D%E4%BB%B2%E7%94%BA%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">導航去門前仲町取行李</a><a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%80%E5%89%8D%E4%BB%B2%E7%94%BA%E9%A7%85&amp;destination=%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">查取完行李怎麼去羽田</a></div>
+        </div>
+      </section>
     </section>
 
     <section class="trip-facts" aria-label="旅行基本資訊">
@@ -840,7 +935,7 @@ const itinerary = [
       {time:'14:45–16:30', type:'景點', title:'隅田川步道到晴空塔城', info:'沿淺草寺東側走到 Sumida River Walk → 東京 Mizumachi → 晴空塔城，從餐廳起算約 25–35 分鐘。省腳力可到東武淺草站搭一站。逛寶可夢中心、JUMP SHOP。', source:'river', place:'東京ソラマチ'},
       {time:'16:30–17:15', type:'交通', title:'晴空塔回上野取行李', info:'在押上搭半藏門線往澀谷，到三越前下車。換銀座線往淺草，在上野廣小路下車走 A7，回飯店拿行李。', route:12, place:'JR 上野駅'},
       {time:'17:15–18:15', type:'交通', title:'上野到豐洲萬葉俱樂部', info:'在上野御徒町搭大江戶線往兩國・大門，到月島換有樂町線往新木場。豐洲下車，換百合海鷗線往新橋，到市場前下車。免費巴士在門前仲町 1 號出口附近。', route:13, source:'shuttle', place:'東京豊洲 万葉倶楽部'},
-      {time:'18:00–22:30', type:'泡湯', title:'萬葉俱樂部・私人湯屋與足湯', info:'到場臨櫃詢問家族風呂及費用、空位，也確認日歸客大型行李寄放方式。泡湯、海景足湯或用餐，預留結帳取件時間。若待到 22:30，行李請隨身帶到豐洲，回門前仲町接駁末班為 21:30。', source:'manyo', place:'東京豊洲 万葉倶楽部'},
+      {time:'18:00–22:30', type:'泡湯', title:'萬葉俱樂部・私人湯屋與足湯', info:'到場臨櫃詢問家族風呂及費用、空位，也確認日歸客大型行李寄放方式。泡湯、海景足湯或用餐，預留結帳取件時間。若待到 22:30，行李請隨身帶到豐洲，回門前仲町接駁末班為 21:30。', source:'manyo', place:'東京豊洲 万葉倶楽部', journey:'airport'},
       {time:'22:30–00:15', type:'交通', title:'市場前到羽田機場 T3', info:'在市場前搭百合海鷗線到新橋。換 JR 山手線往品川・澀谷，到濱松町再換東京單軌電車。最後在羽田機場第 3 航廈下車。', route:14, source:'monorail', place:'羽田空港 第3ターミナル'}
     ]
   },
@@ -913,8 +1008,15 @@ const shortcuts = { disney: '迪士尼操作指南', tax: '購物與退稅流程
 const tabs = document.querySelector('#day-tabs');
 const panels = document.querySelector('#day-panels');
 
+const stops = itinerary.flatMap(day => day.events.map((event, index) => ({
+  ...event, day, id: 'stop-' + day.id + '-' + (index + 1)
+})));
+const toyosuStop = stops.find(stop => stop.journey === 'airport');
+const airportRide = stops.find(stop => stop.route === 14);
+
 function drawEvent(event) {
   const row = make('li', 'event');
+  row.id = event.id;
   const content = make('div', 'event-content');
   const heading = make('div', 'event-heading');
   heading.append(make('h4', '', event.title), make('span', 'event-type', event.type));
@@ -939,6 +1041,11 @@ function drawEvent(event) {
     route.setAttribute('aria-label', '交通怎麼搭，' + event.title);
     route.setAttribute('data-open-route', '');
     content.append(route);
+  }
+  if (event.journey === 'airport') {
+    const link = make('a', 'button event-route', '泡完怎麼去羽田');
+    link.href = '#now-airport';
+    content.append(link);
   }
   if (links.childElementCount) content.append(links);
   row.append(make('span', 'event-time', event.time), content);
@@ -970,7 +1077,7 @@ function createDailyPanels() {
       make('p', 'day-focus', day.focus)
     );
     const list = make('ol', 'events');
-    list.append(...day.events.map(drawEvent));
+    list.append(...stops.filter(stop => stop.day === day).map(drawEvent));
     panel.append(heading, list);
     panels.append(panel);
   }
@@ -988,7 +1095,8 @@ function selectDay(id, focus = false) {
 }
 
 function activateDayFromHash() {
-  const wanted = itinerary.find(day => '#' + day.id === location.hash);
+  const [target] = location.hash.slice(1).split('?');
+  const wanted = itinerary.find(day => day.id === target) || stops.find(stop => stop.id === target)?.day;
   if (wanted) selectDay(wanted.id);
   return Boolean(wanted);
 }
@@ -1016,6 +1124,185 @@ tabs.addEventListener('keydown', (event) => {
   event.preventDefault();
   selectDay(itinerary[next].id, true);
 });
+
+const tokyoClock = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const schedule = stops.flatMap(stop => {
+  const clocks = stop.time.match(/\d{2}:\d{2}/g) || [];
+  const crossBorder = /台灣時間|TST/.test(stop.time);
+  const calendarDay = /^(\d{2}\/\d{2}) /.exec(stop.time)?.[1] || stop.day.date;
+  const offset = crossBorder ? '+08:00' : '+09:00';
+  const midnight = Date.parse('2026-' + calendarDay.replace('/', '-') + 'T00:00:00' + offset);
+  const asTime = time => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return midnight + (60 * hours + minutes) * 60000;
+  };
+  // Keep uncertain park and meal timing explicit, while giving the time view a usable plan.
+  const times = {
+    '入園後': ['09:00', '10:50'],
+    '晚餐前後': ['21:30'],
+    '抵達後・凌晨': ['00:15', '02:30'],
+    '10:50／13:40': ['10:50', '11:20'],
+    '11/30 21:00（台灣時間）': ['21:00', '00:10'],
+    '07:55 TST': ['07:55', '09:00']
+  }[stop.time] || clocks;
+  if (!times.length) return [];
+  const start = asTime(times[0]);
+  const end = times[1] && asTime(times[1]) + (times[1] < times[0] ? 86400000 : 0);
+  return [{ stop, start, end, midnight }];
+}).sort((first, second) => first.start - second.start);
+
+function tripStatus(now) {
+  const upcoming = schedule.find(entry => entry.start > now);
+  const index = (upcoming ? schedule.indexOf(upcoming) : schedule.length) - 1;
+  const entry = schedule[index];
+  const end = entry && (entry.end || Math.min(upcoming?.start ?? Infinity, entry.midnight + 86400000));
+  return { current: entry && now < end ? entry.stop : null, upcoming: upcoming?.stop, started: Boolean(entry) };
+}
+
+const nowBoard = document.getElementById('now');
+const nowPlace = document.getElementById('now-place');
+const nowAction = document.getElementById('now-action');
+const nowActions = document.getElementById('now-actions');
+const nowAirport = document.getElementById('now-airport');
+const lockerWarning = document.getElementById('now-locker-warning');
+const airportTitle = document.getElementById('now-airport-title');
+const nowStorage = 'tokyo-december-2026-current-stop';
+const lockerLastBus = Date.parse('2026-12-04T21:30:00+09:00');
+const lateTrainCheck = Date.parse('2026-12-04T22:39:00+09:00');
+const endOfAirportNight = Date.parse('2026-12-05T05:00:00+09:00');
+let airportOpen = false;
+let lastNowView = '';
+for (const day of itinerary) {
+  const options = make('optgroup');
+  options.label = day.date + ' ' + day.label;
+  for (const stop of stops.filter(stop => stop.day === day)) {
+    const option = make('option', '', stop.time + '　' + stop.title);
+    option.value = stop.id;
+    options.append(option);
+  }
+  nowPlace.append(options);
+}
+try {
+  const saved = sessionStorage.getItem(nowStorage);
+  if (stops.some(stop => stop.id === saved)) nowPlace.value = saved;
+} catch {
+  // The location picker is also usable without browser storage.
+}
+
+function renderNow() {
+  const now = Date.now();
+  const { current, upcoming, started } = tripStatus(now);
+  const manual = stops.find(stop => stop.id === nowPlace.value);
+  const active = manual || current || upcoming;
+  const showAirport = airportOpen || active === airportRide && (Boolean(manual) || current === airportRide);
+  const next = manual || current ? stops[stops.indexOf(active) + 1] : null;
+  const viewKey = [active?.id, next?.id, Boolean(manual), Boolean(current), showAirport].join('|');
+  document.getElementById('now-clock').textContent = '日本時間 ' + tokyoClock.format(now);
+  nowAirport.hidden = !showAirport;
+  const late = now >= lockerLastBus && now < endOfAirportNight;
+  lockerWarning.textContent = late
+    ? '今晚的 21:30 接駁已過。先去門前仲町取行李，接不上電車就叫車。'
+    : '免費接駁末班 21:30。行李在門前仲町的話，請提早結帳去搭車。';
+  document.getElementById('now-terminal-warning').hidden = now < lateTrainCheck || now >= endOfAirportNight;
+  if (viewKey === lastNowView) return;
+  lastNowView = viewKey;
+
+  document.getElementById('now-mode').textContent = manual ? '你選的行程' : current ? '依手冊時間推算' : active ? '下一項行程' : '旅程結束';
+  nowAction.textContent = active?.title || '東京行程已排完';
+  document.getElementById('now-time').textContent = active ? active.time.startsWith('11/30')
+    ? active.time : active.day.date + '　' + active.time : '';
+  document.getElementById('now-info').textContent = active === toyosuStop
+    ? '還要泡湯就先問私人湯屋與行李寄放。準備去機場時，先確認行李在哪。'
+    : active?.info || '下方仍可查看每日行程與交通路線。';
+  nowActions.replaceChildren();
+  if (active) {
+    let action;
+    if (active === toyosuStop || active === airportRide) {
+      if (!showAirport) {
+        action = make('a', 'button primary', '去羽田怎麼搭');
+        action.href = '#now-airport';
+      }
+    } else if (active.route) {
+      action = make('a', 'button primary', '交通怎麼搭');
+      action.href = '#route-' + active.route;
+    } else if (active.guide) {
+      action = make('a', 'button primary', shortcuts[active.guide]);
+      action.href = '#' + active.guide;
+    } else if (active.place) {
+      const map = new URL('https://www.google.com/maps/search/');
+      map.searchParams.set('api', '1');
+      map.searchParams.set('query', active.place);
+      action = externalLink('開地圖', map.href);
+      action.className = 'button primary';
+    }
+    if (action) nowActions.append(action);
+    const dayLink = make('a', 'button outline', started || manual ? '看這項行程' : '看出發行程');
+    dayLink.href = '#' + active.id;
+    nowActions.append(dayLink);
+  }
+  document.getElementById('now-next').hidden = !next;
+  if (next) {
+    const link = document.getElementById('now-next-link');
+    link.textContent = next === airportRide ? '去羽田機場第 3 航廈' : next.title;
+    link.href = next === airportRide ? '#now-airport' : '#' + next.id;
+    document.getElementById('now-next-time').textContent = next === airportRide
+      ? '22:30 預計從豐洲出發' : next.day.date + '　' + next.time;
+  }
+}
+
+function setNowStop(value, showAirport) {
+  nowPlace.value = value;
+  airportOpen = showAirport;
+  try {
+    sessionStorage.setItem(nowStorage, value);
+  } catch {
+    // Keep the current selection for this page visit.
+  }
+  renderNow();
+}
+
+function showToyosuAirport() {
+  setNowStop(toyosuStop.id, true);
+}
+
+nowPlace.addEventListener('change', () => setNowStop(nowPlace.value, nowPlace.value === toyosuStop.id));
+document.getElementById('now-toyosu').addEventListener('click', () => {
+  showToyosuAirport();
+  airportTitle.focus({ preventScroll: true });
+  nowAirport.scrollIntoView({ block: 'start' });
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="#now-airport"]');
+  if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) showToyosuAirport();
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#now-airport') {
+    showToyosuAirport();
+    nowAirport.scrollIntoView({ block: 'start' });
+  }
+});
+// Show the selected day before the fragment is reached by the browser.
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#stop-"]');
+  if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const stop = stops.find(item => '#' + item.id === anchor.hash);
+  if (stop) selectDay(stop.day.id);
+});
+for (const choice of nowAirport.querySelectorAll('input[name="now-luggage"]')) {
+  choice.addEventListener('change', () => {
+    const inLocker = choice.value === 'locker';
+    document.getElementById('now-rail').hidden = inLocker;
+    document.getElementById('now-locker').hidden = !inLocker;
+  });
+}
+airportOpen = location.hash === '#now-airport' || nowPlace.value === toyosuStop.id;
+if (location.hash === '#now-airport') showToyosuAirport();
+renderNow();
+nowBoard.hidden = false;
+window.setInterval(renderNow, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
 
 for (const group of document.querySelectorAll('[data-sources]')) {
   const ids = group.dataset.sources.split(' ');
