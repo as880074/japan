@@ -87,6 +87,17 @@ code { color: var(--ink); font: .9em var(--sans); overflow-wrap: anywhere; }
 .event-type { color: var(--muted); font-size: .875rem; }
 .event-info { color: var(--muted); font-size: .94rem; overflow-wrap: anywhere; }
 .event-links { display: flex; flex-wrap: wrap; gap: .1rem .75rem; margin-top: .25rem; font-size: .875rem; }
+.event-route {
+  min-height: 3rem;
+  margin-top: .55rem;
+  border-radius: .45rem;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 1rem;
+}
+.event-route:hover { background: #193983; }
+.event-route:active { background: var(--ink); }
+.event-route + .event-links { margin-top: .38rem; }
 
 .quick { border-left: 1px solid var(--line); padding-left: 1.05rem; }
 .quick h2 { font-size: 1.16rem; }
@@ -197,11 +208,15 @@ summary { cursor: pointer; padding: .48rem .15rem; color: var(--blue); font-weig
   .day-tab .tab-date { font-size: .9rem; }
   .day-tab .tab-label { font-size: .775rem; }
   .event { grid-template-columns: 1fr; gap: .03rem; }
+  .event-route { display: flex; width: 100%; padding: .58rem .8rem; }
+  .event-route + .event-links { gap: .15rem 1rem; }
+  .event-route + .event-links > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .guide { grid-template-columns: 1fr; gap: .7rem; margin-top: 1.7rem; }
   .dpa-shot { grid-template-columns: 1fr; gap: .42rem; }
   .dpa-shot figcaption { grid-row: 1; }
 }
 @media (max-width: 395px) {
+  .masthead nav { column-gap: .65rem; }
   .check-groups, .show-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -919,10 +934,11 @@ function drawEvent(event) {
     links.append(guide);
   }
   if (event.route) {
-    const route = make('a', '', '看搭車步驟');
+    const route = make('a', 'button event-route', '交通怎麼搭');
     route.href = '#route-' + event.route;
+    route.setAttribute('aria-label', '交通怎麼搭，' + event.title);
     route.setAttribute('data-open-route', '');
-    links.append(route);
+    content.append(route);
   }
   if (links.childElementCount) content.append(links);
   row.append(make('span', 'event-time', event.time), content);
